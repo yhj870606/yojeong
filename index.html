@@ -5,19 +5,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>요정100 - 웹툰 스페이스</title>
     <style>
-        body {
-            background-color: #1a1a1a;
-            color: white;
-            font-family: 'Malgun Gothic', sans-serif;
-            text-align: center;
-            padding-top: 20%;
-        }
-        h1 { color: #f9d72f; }
+        body { background-color: #000; color: white; font-family: sans-serif; margin: 0; padding: 0; text-align: center; }
+        .header { padding: 40px 20px; }
+        .profile-img { width: 100px; height: 100px; border-radius: 50%; border: 3px solid #b388ff; }
+        .artist-name { font-size: 24px; margin: 10px 0; font-weight: bold; }
+        .insta-link { color: #aaa; text-decoration: none; font-size: 14px; }
+        
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .tab-menu { display: flex; justify-content: center; border-bottom: 1px solid #333; margin-bottom: 20px; }
+        .tab-menu div { padding: 10px 20px; cursor: pointer; color: #888; }
+        .tab-menu .active { color: white; border-bottom: 2px solid white; }
+
+        /* 웹툰 리스트 스타일 */
+        .comic-list { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .comic-card { background: #1a1a1a; border-radius: 10px; overflow: hidden; position: relative; text-align: left; text-decoration: none; color: white; }
+        .comic-thumb { width: 100%; aspect-ratio: 3/4; background: #333; display: flex; align-items: center; justify-content: center; color: #555; }
+        .comic-info { padding: 10px; font-size: 14px; }
+        .badge { position: absolute; top: 10px; left: 10px; background: #6200ee; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; }
+        .badge.free { background: #03dac6; color: black; }
     </style>
 </head>
 <body>
-    <h1>🌙 요정100 웹툰 스페이스</h1>
-    <p>멋진 작품이 곧 이곳에 연재됩니다!</p>
-    <p>조금만 기다려 주세요.</p>
+
+    <div class="header">
+        <div class="profile-img"></div> <div class="artist-name">안나나</div> <a href="#" class="insta-link">@anna_at_the_moon</a>
+        <p style="font-size: 14px; color: #ccc; margin-top: 15px;">툰스타 몰아보기 스페이스 🌙</p>
+    </div>
+
+    <div class="container">
+        <div class="tab-menu">
+            <div class="active">전체</div>
+            <div>연재중</div>
+            <div>완결</div>
+        </div>
+
+        <div class="comic-list">
+            <a href="free-episode.html" class="comic-card">
+                <div class="badge free">FREE</div>
+                <div class="comic-thumb">무료공개작</div>
+                <div class="comic-info">
+                    <strong>일상툰 1화</strong><br>
+                    <span style="color: #888; font-size: 12px;">무료 공개중</span>
+                </div>
+            </a>
+
+            <a href="#" class="comic-card" onclick="alert('곧 유료 연재가 시작됩니다!')">
+                <div class="badge">UP</div>
+                <div class="comic-thumb">유료연재작</div>
+                <div class="comic-info">
+                    <strong>비밀의 밤 1화</strong><br>
+                    <span style="color: #888; font-size: 12px;">결제 후 감상</span>
+                </div>
+            </a>
+        </div>
+    </div>
+
 </body>
 </html>
